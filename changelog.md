@@ -1,4 +1,8 @@
 
+## <cy>v2.0.5</c> (2026-12-18)
+- Updated to 2.209
+- Fixed critical touch issues in the settings dialog
+
 ## <cy>v2.0.4</c> (2026-09-12)
 Updated Geode SDK to v5.10.1
 
