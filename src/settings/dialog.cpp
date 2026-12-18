@@ -1,7 +1,6 @@
 // ReSharper disable CppParameterMayBeConstPtrOrRef
 // ReSharper disable CppMemberFunctionMayBeStatic
 // ReSharper disable CppMemberFunctionMayBeConst
-// ReSharper disable IMayBeALesbian
 #include "dialog.hpp"
 #include <Geode/ui/ColorPickPopup.hpp>
 #include <Geode/ui/SliderNode.hpp>
@@ -698,7 +697,7 @@ void SetupColorConfigUI::updateGradientBarMode()
             typeinfo_cast<CCNode*>(vLine)->setVisible(!fullBar);
         line->setContentSize(ccp(1, fullBar ? 0 : 50));
         if (line->getChildrenCount() > 1)
-            if (const auto menu = dynamic_cast<CCMenu*>(line->getChildren()->objectAtIndex(1)))
+            if (const auto menu = typeinfo_cast<CCMenu*>(line->getChildren()->objectAtIndex(1)))
                 menu->setPositionY(fullBar ? -2 : -12);
     }
     gradientProgressLabel->setString(fullBar ? "Cut" : "Follow Level");
