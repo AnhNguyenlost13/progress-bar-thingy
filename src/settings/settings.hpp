@@ -48,7 +48,7 @@ static void migrateOldSettings()
 
             cfg.customColor = Mod::get()->getSettingValue<ccColor3B>(colorKey);
 
-            const float old = Mod::get()->getSettingValue<float>(speedKey);
+            const auto old = Mod::get()->getSettingValue<float>(speedKey);
             cfg.chromaSpeed = 0.1f + old * 4.9f;
         }
 
@@ -194,10 +194,10 @@ protected:
         m_committedConfig = loadConfig();
         m_pendingConfig = m_committedConfig;
 
-        mProgressBar = ProgressBar::create(ProgressBarStyle::Level);
+        mProgressBar = ProgressBar::create(ProgressBar::Style::Level);
         mProgressBar->setID("preview-bar"_spr);
         addChildAtPosition(mProgressBar, Anchor::Center);
-        mProgressBar->updateAnchoredPosition(Anchor::Center, ccp(-45, -7));
+        mProgressBar->updateAnchoredPosition(Anchor::Center, ccp(60, 0));
         mProgressBar->updateProgress(static_cast<float>(rand() % 61 + 20));
         mProgressBar->setFillColor(m_pendingConfig.colorForConfig());
 
@@ -241,23 +241,6 @@ protected:
         return true;
     }
 
-    void onEnter() override
-    {
-        SettingNodeV3::onEnter();
-        scheduleUpdate();
-    }
-
-    void update(float dt) override
-    {
-        if (m_pendingConfig.type != Chroma && m_pendingConfig.type != Pastel && m_pendingConfig.type != Gradient)
-            return;
-        m_previewTime += dt * m_pendingConfig.chromaSpeed * 60.f;
-        const float savedVa = colorutil::va;
-        colorutil::va = m_previewTime;
-        updatePreviewFromPending();
-        colorutil::va = savedVa;
-    }
-
     void onConfigure(CCObject*)
     {
         auto* ui = SetupColorConfigUI::create(
@@ -299,6 +282,23 @@ public:
         }
         CC_SAFE_DELETE(ret);
         return nullptr;
+    }
+
+    void onEnter() override
+    {
+        SettingNodeV3::onEnter();
+        scheduleUpdate();
+    }
+
+    void update(const float dt) override
+    {
+        if (m_pendingConfig.type != Chroma && m_pendingConfig.type != Pastel && m_pendingConfig.type != Gradient)
+            return;
+        m_previewTime += dt * m_pendingConfig.chromaSpeed * 60.f;
+        const float savedVa = colorutil::va;
+        colorutil::va = m_previewTime;
+        updatePreviewFromPending();
+        colorutil::va = savedVa;
     }
 
     [[nodiscard]] bool hasUncommittedChanges() const override { return m_pendingConfig != m_committedConfig; }
