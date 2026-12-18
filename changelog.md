@@ -1,4 +1,7 @@
 
+## <cy>v2.0.6</c> (2026-12-18)
+should be index compliant now ig
+
 ## <cy>v2.0.5</c> (2026-12-18)
 - Updated to 2.209
 - Fixed critical touch issues in the settings dialog
